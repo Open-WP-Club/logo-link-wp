@@ -156,9 +156,9 @@ class WP_Logo_Link_Admin
   {
     $assets_url = get_option('wpll_assets_url');
     $right_click_type = get_option('wpll_right_click_type', 'assets');
-    $style = ($right_click_type === 'assets') ? '' : 'style="display:none;"';
+    $hidden = ($right_click_type !== 'assets');
 
-    echo '<div id="wpll_assets_fields" class="wpll-conditional-field" ' . $style . '>';
+    echo '<div id="wpll_assets_fields" class="wpll-conditional-field" ' . ($hidden ? 'style="display:none;"' : '') . '>';
     echo '<input type="url" name="wpll_assets_url" value="' . esc_attr($assets_url) . '" class="regular-text wpll-url-input" placeholder="https://example.com/assets">';
     echo '<button type="button" class="button wpll-test-url" data-target="wpll_assets_url">Test URL</button>';
     echo '<div class="wpll-url-status"></div>';
@@ -173,9 +173,9 @@ class WP_Logo_Link_Admin
   {
     $custom_text = get_option('wpll_custom_text');
     $right_click_type = get_option('wpll_right_click_type', 'assets');
-    $style = ($right_click_type === 'custom') ? '' : 'style="display:none;"';
+    $hidden = ($right_click_type !== 'custom');
 
-    echo '<div id="wpll_custom_fields" class="wpll-conditional-field" ' . $style . '>';
+    echo '<div id="wpll_custom_fields" class="wpll-conditional-field" ' . ($hidden ? 'style="display:none;"' : '') . '>';
     echo '<input type="text" name="wpll_custom_text" value="' . esc_attr($custom_text) . '" class="regular-text" placeholder="e.g., View Portfolio">';
     echo '<p class="description">Text to display when hovering over the logo (optional)</p>';
   }
