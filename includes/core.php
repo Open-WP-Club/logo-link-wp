@@ -19,17 +19,7 @@ class WP_Logo_Link
    */
   public function __construct()
   {
-    $this->init_hooks();
     $this->init_components();
-  }
-
-  /**
-   * Initialize hooks
-   */
-  private function init_hooks(): void
-  {
-    register_activation_hook(WPLL_PLUGIN_DIR . 'wp-logo-link.php', array($this, 'activate'));
-    register_deactivation_hook(WPLL_PLUGIN_DIR . 'wp-logo-link.php', array($this, 'deactivate'));
   }
 
   /**
@@ -49,33 +39,11 @@ class WP_Logo_Link
   }
 
   /**
-   * Plugin activation
-   */
-  public function activate(): void
-  {
-    // Set default options only if they don't exist
-    if (!get_option('wpll_right_click_type')) {
-      update_option('wpll_right_click_type', 'assets');
-    }
-    if (!get_option('wpll_assets_url')) {
-      update_option('wpll_assets_url', '');
-    }
-    if (!get_option('wpll_custom_text')) {
-      update_option('wpll_custom_text', '');
-    }
-    if (!get_option('wpll_custom_url')) {
-      update_option('wpll_custom_url', '');
-    }
-  }
-
-  /**
    * Plugin deactivation
    */
-  public function deactivate(): void
+  public static function deactivate(): void
   {
-    // Clear transient cache on deactivation
     delete_transient('wpll_logo_selector_cache');
-    // Options are preserved for reactivation - deleted only on uninstall
   }
 
   /**

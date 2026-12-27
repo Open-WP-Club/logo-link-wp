@@ -4,7 +4,7 @@
  * Plugin Name:             Logo Link WP
  * Plugin URI:              https://github.com/Open-WP-Club/wp-logo-link/
  * Description:             Simply customize your site logo's left and right click behavior.
- * Version:                 1.3.0
+ * Version:                 1.3.1
  * Author:                  Open WP Club
  * Author URI:              https://openwpclub.com
  * License:                 GPL-2.0 License
@@ -23,7 +23,7 @@ if (!defined('ABSPATH')) {
 // Define plugin constants
 define('WPLL_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('WPLL_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('WPLL_VERSION', '1.3.0');
+define('WPLL_VERSION', '1.3.1');
 
 // Include required files
 require_once WPLL_PLUGIN_DIR . 'includes/core.php';
@@ -40,32 +40,17 @@ add_action('plugins_loaded', 'wpll_init');
 // Add settings link on plugins page
 function wpll_add_settings_link($links)
 {
-    $settings_link = '<a href="' . admin_url('options-general.php#wpll_settings_section') . '">Settings</a>';
+    $settings_link = '<a href="' . esc_url(admin_url('options-general.php#wpll_settings_section')) . '">' . esc_html__('Settings', 'wp-logo-link') . '</a>';
     array_unshift($links, $settings_link);
     return $links;
 }
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'wpll_add_settings_link');
 
-// Create assets directory on activation
-function wpll_create_assets_directory()
-{
-    $assets_dir = WPLL_PLUGIN_DIR . 'assets';
-    $js_dir = $assets_dir . '/js';
-    $css_dir = $assets_dir . '/css';
-
-    if (!file_exists($assets_dir)) {
-        wp_mkdir_p($assets_dir);
-    }
-
-    if (!file_exists($js_dir)) {
-        wp_mkdir_p($js_dir);
-    }
-
-    if (!file_exists($css_dir)) {
-        wp_mkdir_p($css_dir);
-    }
-}
-register_activation_hook(__FILE__, 'wpll_create_assets_directory');
+// Activation must be registered when the main file loads: during activation
+// plugins_loaded has already run, so a hook added there is never called.
+register_activation_hook(__FILE__, function () {
+    add_option('wpll_right_click_type', 'assets');
+});
 
 // Load text domain for translations
 function wpll_load_textdomain()
@@ -111,3 +96,4 @@ function wpll_init_debug_hook()
     }
 }
 add_action('init', 'wpll_init_debug_hook');
+register_deactivation_hook(__FILE__, array('WP_Logo_Link', 'deactivate'));

@@ -62,7 +62,7 @@ class WP_Logo_Link_Frontend
       'menuLabel' => $this->get_menu_label(),
       'rightClickType' => get_option('wpll_right_click_type', 'assets'),
       'customText' => get_option('wpll_custom_text', ''),
-      'logoSelector' => $this->get_cached_logo_selector()
+      'logoSelectors' => array_values($this->get_logo_selectors())
     ));
   }
 
@@ -79,6 +79,12 @@ class WP_Logo_Link_Frontend
       if (empty($custom_url)) {
         return false;
       }
+    }
+
+    // Without an assets URL the menu points to the Media Library, which
+    // only users who can upload files can open.
+    if ($right_click_type !== 'custom' && empty(get_option('wpll_assets_url')) && !current_user_can('upload_files')) {
+      return false;
     }
 
     return true;
@@ -196,7 +202,6 @@ class WP_Logo_Link_Frontend
       '.header-logo a',
       '.navbar-brand',
       '.brand',
-      '[class*="logo"] a'
     ));
 
     return $selectors;

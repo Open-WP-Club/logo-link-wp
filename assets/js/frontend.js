@@ -24,8 +24,7 @@
 
     const config = wpllConfig;
     
-    // Find logo element using cached selector first, then fallback to detection
-    const siteLogo = findLogoElement(config.logoSelector);
+    const siteLogo = findLogoElement(config.logoSelectors);
     
     if (!siteLogo) {
       console.warn('Logo Link for WP: Logo element not found');
@@ -41,33 +40,19 @@
     setupLogoInteractions(siteLogo, config);
   }
 
-  function findLogoElement(cachedSelector) {
-    // Try cached selector first
-    if (cachedSelector) {
-      const element = document.querySelector(cachedSelector);
-      if (element) {
-        return element;
+  function findLogoElement(selectors) {
+    // The selectors come from PHP, where themes can change them with the
+    // wpll_logo_selectors filter.
+    for (const selector of selectors || []) {
+      let element = null;
+      try {
+        element = document.querySelector(selector);
+      } catch (e) {
+        continue; // an invalid selector from a filter
       }
-    }
-
-    // Fallback to common selectors
-    const selectors = [
-      '.custom-logo-link',
-      '.site-logo',
-      '.site-logo a',
-      '.custom-logo',
-      '.site-branding a',
-      '.logo a',
-      '.header-logo a',
-      '.navbar-brand',
-      '.brand',
-      '[class*="logo"] a'
-    ];
-
-    for (const selector of selectors) {
-      const element = document.querySelector(selector);
       if (element) {
-        return element;
+        // An image (.custom-logo) gets the behavior on its link.
+        return element.closest('a') || element;
       }
     }
 
