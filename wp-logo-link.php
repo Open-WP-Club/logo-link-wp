@@ -8,11 +8,12 @@
  * Author:                  Open WP Club
  * Author URI:              https://openwpclub.com
  * License:                 GPL-2.0 License
- * Requires at least:       6.0
+ * Requires at least:       6.8
  * Requires PHP:            8.2
  * Tested up to:            7.1.4
  * Text Domain:             wp-logo-link
  * Domain Path:             /languages
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 // Prevent direct access

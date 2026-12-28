@@ -39,7 +39,7 @@ git clone https://github.com/Open-WP-Club/wp-logo-link.git
 
 ## Requirements
 
-- WordPress 6.0+
+- WordPress 6.8+
 - PHP 8.2+
 - Theme with standard WordPress logo classes (`.custom-logo-link`, `.site-logo`, etc.)
 
