@@ -114,6 +114,30 @@ class WP_Logo_Link_Admin
     register_setting('general', 'wpll_assets_url', array($this, 'sanitize_url'));
     register_setting('general', 'wpll_custom_text', array($this, 'sanitize_text'));
     register_setting('general', 'wpll_custom_url', array($this, 'sanitize_custom_url'));
+
+    register_setting(
+      'general',
+      'wpll_keep_data',
+      array(
+        'type'              => 'string',
+        'default'           => 'no',
+        'sanitize_callback' => static fn( $value ) => 'yes' === $value ? 'yes' : 'no',
+      )
+    );
+    add_settings_field(
+      'wpll_keep_data',
+      __( 'Uninstall', 'wp-logo-link' ),
+      static function () {
+        printf(
+          '<label><input type="checkbox" name="wpll_keep_data" value="yes" %1$s /> %2$s</label><p class="description">%3$s</p>',
+          checked( 'yes', get_option( 'wpll_keep_data' ), false ),
+          esc_html__( 'Keep data when the plugin is deleted', 'wp-logo-link' ),
+          esc_html__( 'When unticked, deleting the plugin from the Plugins screen also removes its settings and data.', 'wp-logo-link' )
+        );
+      },
+      'general',
+      'wpll_settings_section'
+    );
   }
 
   /**
