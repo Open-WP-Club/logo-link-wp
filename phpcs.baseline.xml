@@ -13,6 +13,5 @@
 <violation file="public/frontend.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="321327092be083bc067e6f7e4b1d66a96cc74464"/>
 <violation file="public/frontend.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="bd21b0a3d464a60cbfd619f6fca1fca31c19b907"/>
 <violation file="wp-logo-link.php" sniff="WordPress.PHP.DevelopmentFunctions.error_log_print_r" signature="396cdd162c6816551b308f8d430ef3cb4e48a987"/>
-<violation file="wp-logo-link.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="08ff36a2d927a61a378674484d920c4a70824ed1"/>
 </phpcs-baseline>
 
