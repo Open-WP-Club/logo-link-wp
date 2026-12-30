@@ -1,0 +1,10 @@
+includes:
+	- vendor/openwpclub/dev-tools/phpstan/openwpclub.neon
+
+parameters:
+	paths:
+		- wp-logo-link.php
+		- uninstall.php
+		- includes
+		- admin
+		- public
