@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpcs-baseline version="3.13.6">
+<violation file="admin/admin.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="9166a7b7093b6ef318e436c6b16866e360ab4381"/>
+<violation file="admin/admin.php" sniff="WordPress.PHP.StrictInArray.MissingTrueStrict" signature="f1d5d095c3932480840f91695430ccdb22b72e05"/>
+<violation file="admin/admin.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="9202ca4338764372d31241812021008ecaddf94d"/>
+<violation file="admin/admin.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="dcd59f0d332eccce1553b22814833e3167f5d5b7"/>
+<violation file="admin/admin.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="ee218b938e01208447ae47a810d2b2785c481ebb"/>
+<violation file="includes/core.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="9166a7b7093b6ef318e436c6b16866e360ab4381"/>
+<violation file="public/frontend.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="9166a7b7093b6ef318e436c6b16866e360ab4381"/>
+<violation file="public/frontend.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="0ad523929c3b5a2e4343ed14c38c07ab6abcbfb4"/>
+<violation file="public/frontend.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="22df78b5a0e192a0433b9ea9e850eba5db1af8be"/>
+<violation file="public/frontend.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="270a97fc5466c33a61aa46626d2ee8f4547d9be4"/>
+<violation file="public/frontend.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="321327092be083bc067e6f7e4b1d66a96cc74464"/>
+<violation file="public/frontend.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="bd21b0a3d464a60cbfd619f6fca1fca31c19b907"/>
+<violation file="wp-logo-link.php" sniff="WordPress.PHP.DevelopmentFunctions.error_log_print_r" signature="396cdd162c6816551b308f8d430ef3cb4e48a987"/>
+<violation file="wp-logo-link.php" sniff="WordPress.Security.NonceVerification.Recommended" signature="08ff36a2d927a61a378674484d920c4a70824ed1"/>
+</phpcs-baseline>
+

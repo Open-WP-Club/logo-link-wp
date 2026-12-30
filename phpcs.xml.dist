@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<ruleset name="wp-logo-link">
+	<description>Coding standard for wp-logo-link: the shared Open WP Club rules.</description>
+
+	<file>wp-logo-link.php</file>
+	<file>uninstall.php</file>
+	<file>includes</file>
+	<file>admin</file>
+	<file>public</file>
+
+	<rule ref="OpenWPClub"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="wp-logo-link"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="wpll"/>
+				<element value="wp_logo_link"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
