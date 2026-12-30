@@ -90,7 +90,7 @@ function wpll_init_debug_hook() {
 		add_action(
 			'wp_footer',
 			function () {
-				if ( isset( $_GET['wpll_debug'] ) ) {
+				if ( isset( $_GET['wpll_debug'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only debug output, admins only.
 					wpll_debug_info();
 				}
 			}
